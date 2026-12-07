@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+dist
+.env
+# Local
+.devvit
+node_modules/.cache
+.cache
+
+# Puzzle sheet export (see README)
+sourceword.csv

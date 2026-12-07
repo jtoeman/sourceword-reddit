@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17142A">
+  <title>Sourceword</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="titlebar">
+        <h1>Sourceword</h1>
+        <span class="top-right">
+          <span id="date" class="date"></span>
+          <button type="button" id="stats-btn" class="settings-btn" aria-label="Stats" title="Stats"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 21h16M7 17v-5M12 17V6M17 17v-8"/></svg></button>
+          <button type="button" id="settings-btn" class="settings-btn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+        </span>
+      </div>
+      <p class="source"><strong id="source" aria-live="off"></strong></p>
+    </header>
+
+    <section id="results" hidden>
+      <p class="result-kicker">Day complete</p>
+      <div class="result-top">
+        <p class="result-score"><strong id="res-score">0</strong><span>points</span></p>
+        <p class="result-line" id="res-rank"></p>
+      </div>
+      <p class="result-line" id="res-core"></p>
+      <p class="result-line" id="res-time"></p>
+      <p class="result-line" id="res-hints"></p>
+      <p class="result-line" id="res-max"></p>
+      <div class="result-actions">
+        <button type="button" id="post-btn" class="share-btn" hidden>Post my result</button>
+        <button type="button" id="copy-btn" class="share-btn secondary-solid">Copy my result</button>
+      </div>
+      <p class="share-actions"><span id="share-note" class="muted-note" aria-live="polite"></span></p>
+      <pre id="share-text" class="share"></pre>
+      <p class="result-line next-puzzle" id="next-puzzle"></p>
+      <div id="leaderboard" class="leaderboard" hidden></div>
+    </section>
+
+    <form id="guess-form" autocomplete="off">
+      <div class="guess-field">
+        <div class="guess-mirror" id="guess-mirror" aria-hidden="true"></div>
+        <input id="guess" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" aria-label="Your word" placeholder="Type a word">
+      </div>
+      <button type="submit" id="enter-btn">Enter</button>
+      <button type="button" id="hint" class="secondary" data-tip="Reveal the next letter at the cost of 1 point!">Hint (-1)</button>
+      <button type="button" id="finish" class="secondary tip-end" data-tip="Tapping done will end your day with your current points total!">I'm done</button>
+    </form>
+
+    <div id="tip" class="tip" role="status" hidden>
+      <p id="tip-text"></p>
+      <button type="button" id="tip-ok">Got it</button>
+    </div>
+    <div id="message" role="status" aria-live="polite"></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <dialog id="core-modal" class="howto" aria-labelledby="core-title">
+      <div class="howto-head">
+        <h2 id="core-title">All core words found!</h2>
+      </div>
+      <p id="core-text"></p>
+      <div class="howto-nav">
+        <button type="button" id="core-keep" class="secondary">Keep Playing</button>
+        <button type="button" id="core-done">I'm Done</button>
+      </div>
+    </dialog>
+
+    <dialog id="done-confirm" class="howto" aria-labelledby="done-title">
+      <div class="howto-head">
+        <h2 id="done-title">End your day?</h2>
+      </div>
+      <div id="done-body"></div>
+      <div class="howto-nav">
+        <button type="button" id="done-cancel">Keep playing</button>
+        <button type="button" id="done-ok" class="secondary">I'm Done</button>
+      </div>
+    </dialog>
+
+    <section>
+      <div class="score-row">
+        <p class="score">Score <strong id="score">0</strong></p>
+        <p class="rank" id="rank"></p>
+        <p class="timer" id="timer" aria-live="off"></p>
+      </div>
+      <div class="found-head">
+        <h2>Found <span id="count">0</span></h2>
+        <p class="lengths" id="lengths"></p>
+      </div>
+      <ul id="found" class="chips"></ul>
+      <h2 id="bonus-head">Bonuses Found <span class="help-hint" tabindex="0" role="button" data-tip="Below are bonuses to get, plus there are hidden bonus bonuses every game!" aria-label="Below are bonuses to get, plus there are hidden bonus bonuses every game!">?</span></h2>
+      <ul id="bonuses" class="chips"></ul>
+    </section>
+
+    <dialog id="stats" class="howto" aria-labelledby="stats-title">
+      <div class="howto-head">
+        <h2 id="stats-title">Stats</h2>
+        <button type="button" id="stats-close" class="secondary">Close</button>
+      </div>
+      <p id="stats-signed-out" class="muted" hidden>Log in to Reddit to keep your stats and streak.</p>
+      <dl class="stat-grid">
+        <div><dt>Played</dt><dd id="stat-played">0</dd></div>
+        <div><dt>Current streak</dt><dd id="stat-streak">0</dd></div>
+        <div><dt>Best streak</dt><dd id="stat-best">0</dd></div>
+        <div><dt>Best score</dt><dd id="stat-best-score">0</dd></div>
+      </dl>
+      <div id="flair-row" class="setting flair-row" hidden>
+        <span class="setting-label">Streak flair</span>
+        <div class="goal" role="group" aria-label="Streak flair">
+          <button type="button" class="seg" id="flair-off" aria-pressed="true">Off</button>
+          <button type="button" class="seg" id="flair-on" aria-pressed="false">On</button>
+        </div>
+        <p id="flair-note" class="muted flair-note">Show your streak as your flair in this community.</p>
+      </div>
+      <h3>Achievements</h3>
+      <ul id="ach-list" class="ach-list"></ul>
+      <p id="ach-empty" class="muted">None yet. Find a word to start.</p>
+      <div class="howto-nav">
+        <span></span>
+        <button type="button" id="stats-share">Copy stats</button>
+      </div>
+      <p class="share-actions"><span id="stats-note" class="muted-note" aria-live="polite"></span></p>
+    </dialog>
+
+    <dialog id="settings" class="howto" aria-labelledby="settings-title">
+      <div class="howto-head">
+        <h2 id="settings-title">Settings</h2>
+        <button type="button" id="settings-close" class="secondary">Close</button>
+      </div>
+      <div class="setting">
+        <span class="setting-label">Mode</span>
+        <div class="goal" role="group" aria-label="Mode">
+          <button type="button" class="seg" id="mode-normal" aria-pressed="true">Normal</button>
+          <button type="button" class="seg" id="mode-hard" aria-pressed="false">Hard</button>
+        </div>
+      </div>
+      <p class="muted setting-help">Hard hides the counts by length and the bonus list.</p>
+      <div class="setting">
+        <span class="setting-label">Goal</span>
+        <div class="goal" role="group" aria-label="Goal">
+          <button type="button" class="seg" id="goal-ten" aria-pressed="true">10 per length</button>
+          <button type="button" class="seg" id="goal-all" aria-pressed="false">All words</button>
+        </div>
+      </div>
+      <p class="muted" id="lock-note">Your first word locks today's mode and goal.</p>
+    </dialog>
+
+    <dialog id="welcome" class="howto intro" aria-labelledby="welcome-title">
+      <div id="welcome-body"></div>
+      <div class="howto-nav">
+        <span></span>
+        <button type="button" id="welcome-ok">Let's Play</button>
+      </div>
+    </dialog>
+
+    <dialog id="archive" class="howto" aria-labelledby="archive-title">
+      <div class="howto-head">
+        <h2 id="archive-title">Archive</h2>
+        <button type="button" id="archive-close" class="secondary">Close</button>
+      </div>
+      <p class="muted">Past puzzles. Each one plays the same as today and keeps its own result.</p>
+      <ul id="archive-list" class="archive-list"></ul>
+    </dialog>
+
+    <footer>
+      <span class="build" id="build"></span>
+      <span class="footer-right">
+        <button type="button" id="today-btn" class="secondary" hidden>Today</button>
+        <button type="button" id="howto-btn" class="secondary">How to play</button>
+        <button type="button" id="archive-btn" class="secondary">Archive</button>
+      </span>
+    </footer>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
