@@ -321,7 +321,7 @@ function say(text, isBad = false) {
 
 // Tips: short notes that appear the first time the moment comes up, one at a time.
 const TIP_TEXT = {
-  source: "Today's source word is the big word at the top. Build words from its letters.",
+  source: "The source word is the big word at the top. Build words from its letters.",
   letter: "Red letters aren't in the source word. Each letter can be used only as many times as it appears in it.",
   score: "Longer words score more. Found words are listed under Found, with their points.",
   hint: "Stuck? Hint (-1) fills in the next letter of a word you haven't found. Each hint costs a point.",
@@ -401,6 +401,14 @@ function openDialog(d) {
 for (const d of [el.stats, el.settings, el.archive, el.welcome]) {
   d.addEventListener("click", (e) => {
     if (e.target === d) d.close();
+  });
+}
+
+// Touch screens have no hover, so a tapped bonus chip or (?) shows its tip in the message line.
+for (const box of [el.bonuses, el.bonusHead]) {
+  box.addEventListener("click", (e) => {
+    const t = e.target.closest ? e.target.closest("[data-tip]") : null;
+    if (t && box.contains(t)) say(t.dataset.tip);
   });
 }
 

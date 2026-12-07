@@ -1161,3 +1161,13 @@ footer .secondary {
 #results .leaderboard h2 {
   margin-top: 1rem;
 }
+
+#bonuses li[data-tip] {
+  cursor: pointer;
+}
+
+.guess-field input,
+.try-form input {
+  min-height: 44px;
+  box-sizing: border-box;
+}
